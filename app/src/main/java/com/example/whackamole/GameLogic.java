@@ -102,9 +102,10 @@ public final class GameLogic {
         }
 
         // A mole that was still visible must visibly move to another hole.
-        int next = currentMoleIndex < 0
-                ? random.nextInt(moles.size())
-                : (currentMoleIndex + 1 + random.nextInt(moles.size() - 1)) % moles.size();
+        int next;
+        do {
+            next = random.nextInt(moles.size());
+        } while (next == currentMoleIndex);
         hideMole();
         showMole(next);
         nextMoleAt = now + MOLE_DISPLAY_TIME;

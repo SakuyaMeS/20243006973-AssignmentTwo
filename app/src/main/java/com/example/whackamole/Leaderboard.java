@@ -20,11 +20,9 @@ public final class Leaderboard {
     }
 
     void load(Context context) {
-        if (preferences != null) {
-            return;
-        }
         Context app = context.getApplicationContext();
         preferences = app.getSharedPreferences("high_scores", Context.MODE_PRIVATE);
+        leaderboard.clear();
         int count = preferences.getInt("count", 0);
         for (int i = 0; i < count; i++) {
             String name = preferences.getString("name" + i, "");
@@ -42,6 +40,9 @@ public final class Leaderboard {
             leaderboard.remove(MAX_LEADERBOARD_SIZE);
         }
 
+        if (preferences == null) {
+            return;
+        }
         SharedPreferences.Editor editor = preferences.edit().putInt("count", leaderboard.size());
         for (int i = 0; i < leaderboard.size(); i++) {
             Player player = leaderboard.get(i);
