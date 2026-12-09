@@ -22,7 +22,7 @@ public class PlayerActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_player);
+        setContentView(R.layout.player_screen);
         tv_playerscore = findViewById(R.id.tv_playerscore);
         et_playername = findViewById(R.id.et_playername);
         rg_avatar = findViewById(R.id.rg_avatar);

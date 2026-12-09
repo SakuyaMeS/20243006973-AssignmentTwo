@@ -15,15 +15,13 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:gravity="bottom|center_horizontal" />
+        android:gravity="bottom|center_horizontal"
+        android:textAlignment="center" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="12dp"
+        android:layout_height="0dp"
+        android:layout_margin="20dp"
         android:layout_weight="1"
         android:gravity="center_vertical"
         android:orientation="vertical">
@@ -40,72 +38,63 @@
             android:textSize="18sp" />
     </LinearLayout>
 
-    <ScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
+        android:layout_margin="20dp"
         android:layout_weight="6"
-        android:fillViewport="true">
+        android:gravity="center_vertical"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <TextView
+            style="@style/Headline"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
+            android:text="@string/avatar_colour" />
+
+        <RadioGroup
+            android:id="@+id/rg_avatar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                style="@style/Headline"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/avatar_colour" />
+            <RadioButton
+                android:id="@+id/rb_grey"
+                style="@style/AvatarChoice"
+                android:text="@string/avatar_grey" />
 
-            <RadioGroup
-                android:id="@+id/rg_avatar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
+            <RadioButton
+                android:id="@+id/rb_blue"
+                style="@style/AvatarChoice"
+                android:text="@string/avatar_blue" />
 
-                <RadioButton
-                    android:id="@+id/rb_grey"
-                    style="@style/AvatarChoice"
-                    android:text="@string/avatar_grey" />
+            <RadioButton
+                android:id="@+id/rb_orange"
+                style="@style/AvatarChoice"
+                android:text="@string/avatar_orange" />
 
-                <RadioButton
-                    android:id="@+id/rb_blue"
-                    style="@style/AvatarChoice"
-                    android:text="@string/avatar_blue" />
+            <RadioButton
+                android:id="@+id/rb_green"
+                style="@style/AvatarChoice"
+                android:text="@string/avatar_green" />
 
-                <RadioButton
-                    android:id="@+id/rb_orange"
-                    style="@style/AvatarChoice"
-                    android:text="@string/avatar_orange" />
+            <RadioButton
+                android:id="@+id/rb_purple"
+                style="@style/AvatarChoice"
+                android:text="@string/avatar_purple" />
 
-                <RadioButton
-                    android:id="@+id/rb_green"
-                    style="@style/AvatarChoice"
-                    android:text="@string/avatar_green" />
-
-                <RadioButton
-                    android:id="@+id/rb_purple"
-                    style="@style/AvatarChoice"
-                    android:text="@string/avatar_purple" />
-
-                <RadioButton
-                    android:id="@+id/rb_pink"
-                    style="@style/AvatarChoice"
-                    android:text="@string/avatar_pink" />
-            </RadioGroup>
-        </LinearLayout>
-    </ScrollView>
+            <RadioButton
+                android:id="@+id/rb_pink"
+                style="@style/AvatarChoice"
+                android:text="@string/avatar_pink" />
+        </RadioGroup>
+    </LinearLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="2"
-        android:minHeight="52dp"
-        android:paddingStart="20dp"
-        android:paddingEnd="20dp">
+        android:padding="20dp">
 
         <Button
             android:id="@+id/btn_submit"

@@ -6,14 +6,18 @@ import static org.robolectric.Shadows.shadowOf;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.CountDownTimer;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RadioGroup;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.junit.Before;
@@ -204,6 +208,33 @@ public class WhackAMoleTest {
         assertDestination(result, PlayerActivity.class);
         assertEquals(0, result.getIntExtra(PlayerActivity.EXTRA_SCORE, -1));
         assertTrue((result.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
+    }
+
+    @Test
+    public void allSixColoursFitInsideTheDiagramLayoutOnPixel6() {
+        PlayerActivity form = Robolectric.buildActivity(PlayerActivity.class).setup().get();
+        ViewGroup content = form.findViewById(android.R.id.content);
+        LinearLayout root = (LinearLayout) content.getChildAt(0);
+        RadioGroup colours = form.findViewById(R.id.rg_avatar);
+        ViewGroup section = (ViewGroup) colours.getParent();
+        assertSame(root, section.getParent());
+        View pink = form.findViewById(R.id.rb_pink);
+        assertTrue(pink.getHeight() > 0);
+        assertTrue(colours.getTop() + pink.getBottom() <= section.getHeight());
+    }
+
+    @Test
+    @Config(qualifiers = "en-rUS-w891dp-h411dp-land")
+    public void theEntireFormCanScrollOnAShortScreen() {
+        PlayerActivity form = Robolectric.buildActivity(PlayerActivity.class).setup().get();
+        ViewGroup content = form.findViewById(android.R.id.content);
+        ScrollView scroll = (ScrollView) content.getChildAt(0);
+        scroll.scrollTo(0, scroll.getChildAt(0).getHeight());
+        assertTrue(scroll.getScrollY() > 0);
+        View submit = form.findViewById(R.id.btn_submit);
+        Rect visible = new Rect();
+        assertTrue(submit.getGlobalVisibleRect(visible));
+        assertEquals(submit.getHeight(), visible.height());
     }
 
     @Test

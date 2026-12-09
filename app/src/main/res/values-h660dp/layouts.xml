@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- At this height the complete form fits on screen, including all six colours. -->
+    <item name="player_screen" type="layout">@layout/activity_player</item>
+</resources>
