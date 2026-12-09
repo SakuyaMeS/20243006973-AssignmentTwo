@@ -5,6 +5,10 @@
         android:theme="@style/AppTheme">
         <activity android:name=".LeaderboardActivity" android:exported="false" />
         <activity
+            android:name=".PlayerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="stateAlwaysHidden|adjustPan" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
