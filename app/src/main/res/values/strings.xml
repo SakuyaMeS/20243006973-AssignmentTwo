@@ -16,4 +16,7 @@
     <string name="avatar_pink">Pink</string>
     <string name="choose_avatar">Choose an avatar colour</string>
     <string name="submit">Submit</string>
+    <string name="time_remaining">Time: %1$d</string>
+    <string name="occupied_hole">Mole in hole %1$d</string>
+    <string name="empty_hole">Empty hole %1$d</string>
 </resources>

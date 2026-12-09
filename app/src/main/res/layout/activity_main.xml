@@ -20,6 +20,7 @@
         <Button
             android:id="@+id/btn_play"
             style="@style/MenuButton"
+            android:onClick="onClickPlay"
             android:text="@string/play_game"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
