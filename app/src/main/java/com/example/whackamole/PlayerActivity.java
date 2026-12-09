@@ -2,6 +2,7 @@ package com.example.whackamole;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -47,7 +48,9 @@ public class PlayerActivity extends Activity {
 
         view.setEnabled(false);
         int avatarIndex = rg_avatar.indexOfChild(findViewById(checked));
-        Player player = new Player(getApplicationContext(), name, avatarIndex, finalScore);
+        Drawable avatar = getDrawable(R.drawable.player_avatar);
+        avatar.setLevel(avatarIndex);
+        Player player = new Player(name, avatar, finalScore);
         leaderboardInstance.updateLeaderboard(player);
         startActivity(new Intent(this, LeaderboardActivity.class));
         finish();

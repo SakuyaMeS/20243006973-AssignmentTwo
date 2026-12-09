@@ -6,6 +6,8 @@ import static org.robolectric.Shadows.shadowOf;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.CountDownTimer;
 import android.os.Looper;
 import android.view.View;
@@ -22,6 +24,7 @@ import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.annotation.Implements;
 import org.robolectric.annotation.LooperMode;
 
@@ -131,7 +134,7 @@ public class WhackAMoleTest {
         assertEquals(View.VISIBLE, board.findViewById(R.id.row_1).getVisibility());
         assertEquals(View.GONE, board.findViewById(R.id.row_2).getVisibility());
         ImageView portrait = board.findViewById(R.id.iv_leaderboard_avatar1);
-        assertEquals(R.drawable.img_pink_mole, shadowOf(portrait.getDrawable()).getCreatedFromResId());
+        assertEquals(5, portrait.getDrawable().getLevel());
     }
 
     @Test
@@ -140,7 +143,9 @@ public class WhackAMoleTest {
         int[] input = {3, 8, 7, 11, 4, 7, 1};
         for (int i = 0; i < input.length; i++) {
             String name = i == 2 || i == 5 ? "Sam" : "Player " + i;
-            board.updateLeaderboard(new Player(app, name, i % 6, input[i]));
+            Drawable avatar = app.getDrawable(R.drawable.player_avatar);
+            avatar.setLevel(i % 6);
+            board.updateLeaderboard(new Player(name, avatar, input[i]));
         }
         Player beforeReload = board.getLeaderboard().get(0);
         board.load(app);
@@ -153,8 +158,37 @@ public class WhackAMoleTest {
         }
         assertEquals("Sam", scores.get(2).getPlayerName());
         assertEquals("Sam", scores.get(3).getPlayerName());
-        assertEquals(2, scores.get(2).getAvatarIndex());
-        assertEquals(5, scores.get(3).getAvatarIndex());
+        assertEquals(2, scores.get(2).getPlayerAvatar().getLevel());
+        assertEquals(5, scores.get(3).getPlayerAvatar().getLevel());
+    }
+
+    @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void savedColoursAndIndividualAvatarDrawablesUseTheSameSixImages() {
+        int[] artwork = {
+                R.drawable.img_grey_mole, R.drawable.img_blue_mole, R.drawable.img_orange_mole,
+                R.drawable.img_green_mole, R.drawable.img_purple_mole, R.drawable.img_pink_mole
+        };
+        Leaderboard board = Leaderboard.getInstance();
+        for (int colour = 0; colour < artwork.length; colour++) {
+            app.getSharedPreferences("high_scores", Context.MODE_PRIVATE).edit()
+                    .putInt("count", 1).putString("name0", "Old score")
+                    .putInt("avatar0", colour).putInt("score0", 8).commit();
+            board.load(app);
+            Player old = board.getLeaderboard().get(0);
+            BitmapDrawable original = (BitmapDrawable) app.getDrawable(artwork[colour]);
+            BitmapDrawable restored = (BitmapDrawable) old.getPlayerAvatar().getCurrent();
+            assertTrue(original.getBitmap().sameAs(restored.getBitmap()));
+            Player next = new Player("New score", original, 9);
+            assertSame(original, next.getPlayerAvatar());
+            board.updateLeaderboard(next);
+            assertSame(next, board.getLeaderboard().get(0));
+            board.load(app);
+            Player first = board.getLeaderboard().get(0);
+            assertEquals("New score", first.getPlayerName());
+            assertEquals(9, first.getPlayerScore());
+            assertEquals(colour, first.getPlayerAvatar().getLevel());
+        }
     }
 
     @Test
