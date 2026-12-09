@@ -1,5 +1,8 @@
 package com.example.whackamole;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
@@ -15,7 +18,7 @@ public final class GameLogic {
     private static final long MOLE_DISPLAY_TIME = 1_000L;
     private static final long GAME_DURATION = 30_000L;
 
-    private final GameActivity context;
+    private final Context context;
     private final ArrayList<Mole> moles = new ArrayList<>();
     private final TextView scoreTextView;
     private final TextView timerTextView;
@@ -31,7 +34,7 @@ public final class GameLogic {
     private long endsAt;
     private long nextMoleAt;
 
-    public GameLogic(GameActivity context, ArrayList<ImageView> moleViews,
+    public GameLogic(Context context, ArrayList<ImageView> moleViews,
                      TextView scoreText, TextView timerText) {
         this.context = context;
         this.scoreTextView = scoreText;
@@ -156,7 +159,19 @@ public final class GameLogic {
         stopGame();
         hideMole();
         displayTime(0);
-        context.showResult(currentScore);
+        Activity activity = context instanceof Activity ? (Activity) context : null;
+        if (activity != null && activity.isFinishing()) {
+            return;
+        }
+        Intent result = new Intent(context, PlayerActivity.class);
+        result.putExtra(PlayerActivity.EXTRA_SCORE, currentScore);
+        if (activity == null) {
+            result.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        }
+        context.startActivity(result);
+        if (activity != null) {
+            activity.finish();
+        }
     }
 
     // Absolute elapsed times preserve the same round across rotation or backgrounding.

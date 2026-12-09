@@ -1,7 +1,6 @@
 package com.example.whackamole;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
 
@@ -46,15 +45,5 @@ public class GameActivity extends Activity {
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
         gameLogic.saveState(outState);
-    }
-
-    void showResult(int score) {
-        if (isFinishing()) {
-            return;
-        }
-        Intent result = new Intent(this, PlayerActivity.class);
-        result.putExtra(PlayerActivity.EXTRA_SCORE, score);
-        startActivity(result);
-        finish();
     }
 }

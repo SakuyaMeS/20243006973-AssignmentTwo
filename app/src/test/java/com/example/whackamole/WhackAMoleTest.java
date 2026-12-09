@@ -158,6 +158,21 @@ public class WhackAMoleTest {
     }
 
     @Test
+    public void gameLogicCanFinishWithAnApplicationContext() {
+        ArrayList<ImageView> holes = new ArrayList<>();
+        for (int i = 0; i < 9; i++) {
+            holes.add(new ImageView(app));
+        }
+        GameLogic game = new GameLogic(app, holes, new TextView(app), new TextView(app));
+        game.startGame();
+        tick(30);
+        Intent result = shadowOf(RuntimeEnvironment.getApplication()).getNextStartedActivity();
+        assertDestination(result, PlayerActivity.class);
+        assertEquals(0, result.getIntExtra(PlayerActivity.EXTRA_SCORE, -1));
+        assertTrue((result.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0);
+    }
+
+    @Test
     public void recreatingTheScreenKeepsTheScoreAndOriginalDeadline() {
         ActivityController<GameActivity> controller = Robolectric.buildActivity(GameActivity.class).setup();
         GameActivity first = controller.get();
