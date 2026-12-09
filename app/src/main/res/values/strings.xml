@@ -3,4 +3,6 @@
     <string name="app_name">Whack-a-Mole</string>
     <string name="play_game">Play Game</string>
     <string name="leaderboard">Leaderboard</string>
+    <string name="player_scored">%1$s scored:</string>
+    <string name="no_scores">No scores yet</string>
 </resources>
