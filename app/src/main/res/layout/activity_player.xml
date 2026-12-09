@@ -2,9 +2,12 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     style="@style/Screen"
+    android:orientation="vertical"
     android:focusableInTouchMode="true">
 
-    <ImageView style="@style/TitleImage" />
+    <ImageView
+        style="@style/TitleImage"
+        android:contentDescription="@string/app_name" />
 
     <TextView
         android:id="@+id/tv_playerscore"
@@ -29,6 +32,7 @@
             android:id="@+id/et_playername"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:autofillHints="name"
             android:hint="@string/enter_name"
             android:imeOptions="actionDone"
             android:inputType="textPersonName|textCapWords"
@@ -108,6 +112,8 @@
             style="@style/MenuButton"
             android:onClick="onclickSubmit"
             android:text="@string/submit"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>

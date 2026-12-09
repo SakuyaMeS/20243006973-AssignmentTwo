@@ -18,5 +18,6 @@
     <string name="submit">Submit</string>
     <string name="time_remaining">Time: %1$d</string>
     <string name="occupied_hole">Mole in hole %1$d</string>
+    <string name="empty_hole_label">Empty hole</string>
     <string name="empty_hole">Empty hole %1$d</string>
 </resources>

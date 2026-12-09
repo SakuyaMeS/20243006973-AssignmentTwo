@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    style="@style/Screen">
+    style="@style/Screen"
+    android:orientation="vertical">
 
-    <ImageView style="@style/TitleImage" />
+    <ImageView
+        style="@style/TitleImage"
+        android:contentDescription="@string/app_name" />
 
     <TextView
         style="@style/Headline"
@@ -31,7 +34,8 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar1"
-                style="@style/BoardAvatar" />
+                style="@style/BoardAvatar"
+                android:contentDescription="@null" />
 
             <TextView
                 android:id="@+id/tv_leaderboard_name1"
@@ -48,7 +52,8 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar2"
-                style="@style/BoardAvatar" />
+                style="@style/BoardAvatar"
+                android:contentDescription="@null" />
 
             <TextView
                 android:id="@+id/tv_leaderboard_name2"
@@ -65,7 +70,8 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar3"
-                style="@style/BoardAvatar" />
+                style="@style/BoardAvatar"
+                android:contentDescription="@null" />
 
             <TextView
                 android:id="@+id/tv_leaderboard_name3"
@@ -82,7 +88,8 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar4"
-                style="@style/BoardAvatar" />
+                style="@style/BoardAvatar"
+                android:contentDescription="@null" />
 
             <TextView
                 android:id="@+id/tv_leaderboard_name4"
@@ -99,7 +106,8 @@
 
             <ImageView
                 android:id="@+id/iv_leaderboard_avatar5"
-                style="@style/BoardAvatar" />
+                style="@style/BoardAvatar"
+                android:contentDescription="@null" />
 
             <TextView
                 android:id="@+id/tv_leaderboard_name5"
